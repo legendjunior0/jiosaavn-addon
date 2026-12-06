@@ -23,10 +23,10 @@ This repository is ready for Vercel import from its `main` branch:
 - Framework preset: **Other**
 - Root directory: repository root (leave default)
 - Install command: `npm install`
-- Build command: `npm run build`
-- Output directory: leave blank
-- Node.js: 20 or newer LTS
-- Region: Mumbai (`bom1`, configured in `vercel.json))
+- Build command: `npm run build` (TypeScript check + unit tests)
+- Output directory: `public` (included; contains the root status page)
+- Node.js: **20.x**
+- Region: Mumbai (`bom1`, configured in `vercel.json`)
 - No environment variables required
 
 After deployment, test `/manifest.json`, `/search?q=Blinding%20Lights%20The%20Weeknd`, and `/stream/{song-token}?quality=high`. Requests with `quality=low` should return 404.
