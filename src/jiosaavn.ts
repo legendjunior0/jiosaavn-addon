@@ -62,7 +62,7 @@ export function toLastWaveTrack(song: SaavnSong): LastWaveTrack | null {
   const id = extractToken(song), title = decodeHtml(song.title).trim(), artist = artistNames(song).trim();
   const album = decodeHtml(song.more_info?.album).trim(), duration = Number(song.more_info?.duration ?? 0);
   if (!id || !title || !artist || !Number.isFinite(duration) || duration <= 0) return null;
-  return { id, title, artist, album, duration, format: "mp4", audioQuality: "HIGH · 320 kbps AAC", artworkURL: song.image };
+  return { id, title, artist, album, duration, format: "mp4", audioQuality: "HIGH", artworkURL: song.image };
 }
 
 const variantTerms = [
