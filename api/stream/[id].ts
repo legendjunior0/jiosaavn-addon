@@ -18,8 +18,8 @@ export default async function handler(request: VercelRequest, response: VercelRe
   }
 
   const quality = getQueryValue(request.query.quality).toLowerCase();
-  if (quality !== "high" && quality !== "320" && quality !== "320kbps") {
-    response.status(404).json({ error: "JioSaavn addon only supports 320 kbps AAC; continue with the next provider" });
+  if (!["high", "320", "320kbps", "lossless", "hi_res", "hires", "max"].includes(quality)) {
+    response.status(404).json({ error: "JioSaavn has no Atmos source; continue with the next provider" });
     return;
   }
 
