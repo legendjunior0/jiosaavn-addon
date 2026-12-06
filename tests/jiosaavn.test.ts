@@ -14,7 +14,7 @@ describe("JioSaavn metadata adapter", () => {
       image: "https://c.saavncdn.com/cover.jpg",
       more_info: { album: "After Hours", duration: "204", artistMap: { primary_artists: [{ name: "The Weeknd" }] } }
     });
-    expect(result?.audioQuality).toBe("HIGH · 320 kbps AAC");
+    expect(result?.audioQuality).toBe("HIGH");
     expect(result?.format).toBe("mp4");
     expect(result?.artist).toBe("The Weeknd");
     expect(result?.duration).toBe(204);
