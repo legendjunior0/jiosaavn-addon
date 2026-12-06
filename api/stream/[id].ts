@@ -39,21 +39,20 @@ export default async function handler(request: VercelRequest, response: VercelRe
       codec: "mp4a.40.2",
       container: "mp4",
       bitrate: 320000,
-      quality: "High · 320 kbps AAC",
+      // LastWave's addon quality display reads the stream quality label.
+      // This is a deliberate, URL-specific badge override; the source audio
+      // remains AAC 320 kbps. Never infer FLAC/Hi-Res from this label.
+      quality: "Lossless",
       encrypted: false,
-
-      // Experimental display metadata for a later LastWave URL-allowlist test.
-      // This is deliberately separate from the factual codec/bitrate fields:
-      // JioSaavn's stream remains lossy AAC, not genuine lossless audio.
       addonMetadata: {
         sourceId: "dev.forkwave.jiosaavn",
         qualityBadgeOverride: "LOSSLESS",
-        qualityBadgeOverrideExperimental: true
+        qualityBadgeOverrideExperimental: true,
+        sourceAudioQuality: "AAC 320 kbps (lossy)"
       }
     });
   } catch (error) {
     console.error("JioSaavn stream resolution failed:", error instanceof Error ? error.message : "Unknown error");
-    // A clean 404 lets LastWave continue its quality fallback/provider chain.
     response.setHeader("Cache-Control", "no-store");
     response.status(404).json({ error: "JioSaavn stream is temporarily unavailable" });
   }
