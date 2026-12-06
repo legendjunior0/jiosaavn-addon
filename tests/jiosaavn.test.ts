@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { decryptMediaUrl, rankSearchResults, toLastWaveTrack } from "../src/jiosaavn.js";
 
 const track = (id: string, title: string, artist: string, album = "", duration = 200) => ({
-  id, title, artist, album, duration, format: "m4a", audioQuality: "320kbps"
+  id, title, artist, album, duration, format: "mp4", audioQuality: "HIGH · 320 kbps AAC"
 });
 
 describe("JioSaavn metadata adapter", () => {
@@ -14,7 +14,8 @@ describe("JioSaavn metadata adapter", () => {
       image: "https://c.saavncdn.com/cover.jpg",
       more_info: { album: "After Hours", duration: "204", artistMap: { primary_artists: [{ name: "The Weeknd" }] } }
     });
-    expect(result?.audioQuality).toBe("320kbps");
+    expect(result?.audioQuality).toBe("HIGH · 320 kbps AAC");
+    expect(result?.format).toBe("mp4");
     expect(result?.artist).toBe("The Weeknd");
     expect(result?.duration).toBe(204);
   });
