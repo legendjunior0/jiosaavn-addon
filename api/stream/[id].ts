@@ -27,7 +27,8 @@ export default async function handler(request: VercelRequest, response: VercelRe
     const song = await getSongDetails(token);
     const encryptedMediaUrl = song?.more_info?.encrypted_media_url;
     if (!song || !encryptedMediaUrl) {
-      response.setHeader("Cache-Control", "no-store");\n      response.status(404).json({ error: "JioSaavn track or audio source not found" });
+      response.setHeader("Cache-Control", "no-store");
+      response.status(404).json({ error: "JioSaavn track or audio source not found" });
       return;
     }
     const url = decryptMediaUrl(encryptedMediaUrl);
@@ -38,6 +39,8 @@ export default async function handler(request: VercelRequest, response: VercelRe
     });
   } catch (error) {
     console.error("JioSaavn stream resolution failed:", error instanceof Error ? error.message : "Unknown error");
-    // A clean 404 lets LastWave continue its quality fallback/provider chain.\n    response.setHeader("Cache-Control", "no-store");\n    response.status(404).json({ error: "JioSaavn stream is temporarily unavailable" });
+    // A clean 404 lets LastWave continue its quality fallback/provider chain.
+    response.setHeader("Cache-Control", "no-store");
+    response.status(404).json({ error: "JioSaavn stream is temporarily unavailable" });
   }
 }
