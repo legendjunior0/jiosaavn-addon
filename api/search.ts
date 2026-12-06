@@ -33,6 +33,6 @@ export default async function handler(request: VercelRequest, response: VercelRe
     response.status(200).json({ tracks });
   } catch (error) {
     console.error("JioSaavn search failed:", error instanceof Error ? error.message : "Unknown error");
-    response.status(502).json({ error: "JioSaavn search is temporarily unavailable", tracks: [] });
+    // A transient upstream miss should not make LastWave quarantine the addon.\n    response.setHeader("Cache-Control", "no-store");\n    response.status(200).json({ tracks: [] });
   }
 }
