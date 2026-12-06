@@ -3,11 +3,11 @@ import { describe, expect, it } from "vitest";
 import { decryptMediaUrl, rankSearchResults, toLastWaveTrack } from "../src/jiosaavn.js";
 
 const track = (id: string, title: string, artist: string, album = "", duration = 200) => ({
-  id, title, artist, album, duration, format: "mp4", audioQuality: "HIGH · 320 kbps AAC"
+  id, title, artist, album, duration, format: "mp4", audioQuality: "HIGH"
 });
 
 describe("JioSaavn metadata adapter", () => {
-  it("maps a song into LastWave format and advertises only 320 kbps", () => {
+  it("maps a song into LastWave format and uses the canonical LastWave high-tier label", () => {
     const result = toLastWaveTrack({
       title: "Blinding Lights", subtitle: "The Weeknd - After Hours", type: "song",
       perma_url: "https://www.jiosaavn.com/song/blinding-lights/Fj9GfAxDWUY",
