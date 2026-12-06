@@ -4,7 +4,7 @@ import { searchSongs } from "../src/jiosaavn.js";
 
 function supportsSearchQuality(value: string): boolean {
   const quality = value.trim().toLowerCase();
-  return !quality || quality === "high" || quality === "320" || quality === "320kbps";
+  return !quality || ["high", "320", "320kbps", "lossless", "hi_res", "hires", "max"].includes(quality);
 }
 
 export default async function handler(request: VercelRequest, response: VercelResponse): Promise<void> {
@@ -22,7 +22,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
   }
   const quality = getQueryValue(request.query.quality);
   const atmos = getQueryValue(request.query.atmos).toLowerCase();
-  if (!supportsSearchQuality(quality) || atmos === "auto" || atmos === "true") {
+  if (!supportsSearchQuality(quality) || atmos === "auto" || atmos === "true" || quality === "atmos") {
     response.setHeader("Cache-Control", "public, max-age=20, s-maxage=60");
     response.status(200).json({ tracks: [] });
     return;
