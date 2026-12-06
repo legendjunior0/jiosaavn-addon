@@ -55,4 +55,4 @@ describe("JioSaavn metadata adapter", () => {
     ]);
     expect(ranked[0]?.id).toBe("live");
   });
-}
+});
