@@ -33,8 +33,8 @@ export default async function handler(request: VercelRequest, response: VercelRe
     const url = decryptMediaUrl(encryptedMediaUrl);
     response.setHeader("Cache-Control", "private, max-age=30");
     response.status(200).json({
-      url, format: "progressive", codec: "mp4a.40.2", container: "mp4",
-      bitrate: 320000, quality: "320 kbps AAC", encrypted: false
+      url, format: "mp4", codec: "mp4a.40.2", container: "mp4",
+      bitrate: 320000, quality: "High · 320 kbps AAC", encrypted: false
     });
   } catch (error) {
     console.error("JioSaavn stream resolution failed:", error instanceof Error ? error.message : "Unknown error");
