@@ -54,6 +54,33 @@ h1{font-size:clamp(42px,7vw,76px);letter-spacing:-.075em;line-height:.99;font-we
 .track-info{min-width:0}
 .track-title{font-size:13px;font-weight:600;color:#ededeb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.015em}
 .track-meta{margin-top:4px;font-size:11px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.015em}
+.track-quality{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:9px;letter-spacing:.08em;color:#b9b9b9;text-transform:uppercase}
+.track-quality::before{content:"";width:4px;height:4px;background:#aaa;border-radius:50%}
+.now{cursor:pointer;border-radius:4px;padding:3px;margin:-3px;transition:background .18s}
+.now:hover{background:#101010}
+.now:focus-visible{outline:1px solid #777;outline-offset:3px}
+.mini-quality{font-size:9px;color:#aaa;letter-spacing:.04em;margin-top:4px}
+.full-player{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:22px;background:rgba(0,0,0,.0);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s,background .28s,visibility .28s}
+.full-player.open{opacity:1;visibility:visible;pointer-events:auto;background:rgba(0,0,0,.86)}
+.full-backdrop{position:absolute;inset:0;border:0;background:transparent;cursor:default}
+.full-panel{position:relative;width:min(100%,560px);max-height:min(94dvh,900px);overflow:auto;background:#050505;border:1px solid #252525;border-radius:12px;padding:clamp(18px,5vw,34px);transform:translateY(24px) scale(.985);opacity:0;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .28s;box-shadow:0 28px 100px rgba(0,0,0,.6)}
+.full-player.open .full-panel{transform:translateY(0) scale(1);opacity:1}
+.full-top{display:flex;justify-content:space-between;align-items:center;color:#777;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.full-close{width:34px;height:34px;border:1px solid #292929;border-radius:50%;background:#0b0b0b;color:#bbb;font-size:19px;line-height:1}
+.full-art-wrap{position:relative;width:min(70%,330px);margin:30px auto 25px;aspect-ratio:1;border-radius:5px;overflow:hidden;background:#111;box-shadow:0 16px 48px #000}
+.full-art{width:100%;height:100%;object-fit:cover;display:block}
+.full-art-placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#444;font-size:42px}
+.full-track-title{text-align:center;font-size:clamp(22px,5vw,32px);font-weight:600;letter-spacing:-.05em;line-height:1.15;overflow-wrap:anywhere}
+.full-track-artist{text-align:center;color:#858585;font-size:13px;margin-top:9px}
+.full-quality-card{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0;padding:15px;border:1px solid #242424;border-radius:6px;background:#080808}
+.full-quality-item{min-width:0}.full-quality-label{font-size:9px;color:#666;letter-spacing:.13em;text-transform:uppercase}.full-quality-value{font-size:12px;color:#e0e0e0;margin-top:5px;overflow-wrap:anywhere}
+.full-controls{display:flex;align-items:center;justify-content:center;gap:28px;margin:18px 0 10px}
+.full-control{border:0;background:transparent;color:#eee;font-size:25px;width:42px;height:42px;display:grid;place-items:center}
+.full-control.main{width:58px;height:58px;background:#f1f1f1;color:#000;border-radius:50%;font-size:18px}
+.full-progress{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;gap:10px;font-size:10px;color:#777;font-variant-numeric:tabular-nums}
+.full-progress input{width:100%;accent-color:#eee}
+@media(max-width:650px){.track-quality{margin-top:5px}.full-player{padding:0;align-items:end}.full-panel{width:100%;max-height:100dvh;height:100dvh;border-radius:0;border:0;padding:calc(20px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center}.full-art-wrap{width:min(76%,340px);margin:22px auto}.full-quality-card{margin:19px 0}.full-controls{margin:13px 0}.full-top{position:absolute;top:calc(16px + env(safe-area-inset-top));left:22px;right:22px}}
+@media(prefers-reduced-motion:reduce){.full-player,.full-panel{transition:none!important}}
 .track-actions{display:flex;align-items:center;gap:18px}
 .play{width:34px;height:34px;border-radius:50%;border:1px solid #333;background:transparent;color:#eee;display:grid;place-items:center;font-size:11px;padding:0;transition:background .18s,border-color .18s,color .18s}
 .play:hover{background:#eee;color:#000;border-color:#eee}
@@ -112,7 +139,7 @@ input[type=range]{width:100%;height:3px;margin:0;accent-color:#eee;cursor:pointe
 </div>
 <section class="player" id="player" aria-label="Audio player" aria-hidden="true">
 <div class="player-inner">
-<div class="now"><img class="cover" id="now-cover" alt="" hidden><div class="now-copy"><div class="now-title" id="now-title">Nothing playing</div><div class="now-artist" id="now-artist">Choose a track to start</div></div></div>
+<div class="now" id="mini-open" role="button" tabindex="0" aria-label="Open full player"><img class="cover" id="now-cover" alt="" hidden><div class="now-copy"><div class="now-title" id="now-title">Nothing playing</div><div class="now-artist" id="now-artist"></div><div class="mini-quality" id="mini-quality">AAC · 320 kbps</div></div></div>
 <div class="controls">
 <button class="control" id="prev" title="Previous result" aria-label="Previous result">‹</button>
 <button class="control main" id="toggle" title="Play or pause" aria-label="Play or pause">▶</button>
@@ -122,25 +149,45 @@ input[type=range]{width:100%;height:3px;margin:0;accent-color:#eee;cursor:pointe
 </div>
 <audio id="audio" preload="none"></audio>
 </section>
+<section class="full-player" id="full-player" aria-hidden="true">
+<button class="full-backdrop" id="full-backdrop" aria-label="Close full player"></button>
+<div class="full-panel" role="dialog" aria-modal="true" aria-label="Now playing">
+<div class="full-top"><span>Now playing · 音楽</span><button class="full-close" id="full-close" aria-label="Close player">×</button></div>
+<div class="full-art-wrap"><img class="full-art" id="full-art" alt="" hidden><div class="full-art-placeholder" id="full-art-placeholder">さ</div></div>
+<div class="full-track-title" id="full-title">Choose a track</div><div class="full-track-artist" id="full-artist"> </div>
+<div class="full-quality-card">
+<div class="full-quality-item"><div class="full-quality-label">Resolved quality</div><div class="full-quality-value" id="full-quality">Waiting for stream</div></div>
+<div class="full-quality-item"><div class="full-quality-label">Codec / container</div><div class="full-quality-value" id="full-codec">—</div></div>
+<div class="full-quality-item"><div class="full-quality-label">Bitrate</div><div class="full-quality-value" id="full-bitrate">—</div></div>
+<div class="full-quality-item"><div class="full-quality-label">Source</div><div class="full-quality-value">JioSaavn · AAC stream</div></div>
+</div>
+<div class="full-controls"><button class="full-control" id="full-prev" aria-label="Previous track">‹</button><button class="full-control main" id="full-toggle" aria-label="Play or pause">▶</button><button class="full-control" id="full-next" aria-label="Next track">›</button></div>
+<div class="full-progress"><span id="full-current">0:00</span><input id="full-seek" type="range" min="0" max="1000" value="0" aria-label="Full player seek"><span id="full-total">0:00</span></div>
+</div>
+</section>
 <script>
 (() => {
  const $=id=>document.getElementById(id), audio=$("audio"), player=$("player");
- let tracks=[],current=-1,loadedTrackId="",searchSerial=0,playSerial=0;
+ let tracks=[],current=-1,loadedTrackId="",searchSerial=0,playSerial=0,streamInfo=null;
  const fmt=n=>{n=Number(n);if(!Number.isFinite(n)||n<0)return"0:00";return Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0")};
  const setStatus=s=>$("status").textContent=s;
  const cleanText=s=>String(s??"").trim();
  function setPlayerVisible(visible){player.classList.toggle("visible",visible);player.setAttribute("aria-hidden",String(!visible));document.body.classList.toggle("has-player",visible)}
  function playIcon(playing){$("toggle").textContent=playing?"Ⅱ":"▶";$("toggle").setAttribute("aria-label",playing?"Pause":"Play");}
  function updateTrackButtons(){document.querySelectorAll(".track .play").forEach((button,index)=>{const active=Boolean(loadedTrackId)&&tracks[index]?.id===loadedTrackId;button.textContent=active&&!audio.paused?"Ⅱ":"▶";button.setAttribute("aria-label",(active&&!audio.paused?"Pause ":"Play ")+cleanText(tracks[index]?.title));button.onclick=()=>{if(active&&!audio.paused){audio.pause();return}if(active&&audio.paused&&audio.src){audio.play().catch(()=>setStatus("Playback blocked"));return}playTrack(index)}})}
- function setNow(t){$("now-title").textContent=t?.title||"Nothing playing";$("now-artist").textContent=t?.artist||"";const im=$("now-cover");if(t?.artworkURL){im.src=t.artworkURL;im.hidden=false}else{im.removeAttribute("src");im.hidden=true}}
+ function setNow(t){$("now-title").textContent=t?.title||"Nothing playing";$("now-artist").textContent=t?.artist||"";$("full-title").textContent=t?.title||"Choose a track";$("full-artist").textContent=t?.artist||"";const im=$("now-cover"),big=$("full-art");if(t?.artworkURL){im.src=t.artworkURL;im.hidden=false;big.src=t.artworkURL;big.hidden=false;$("full-art-placeholder").hidden=true}else{im.removeAttribute("src");im.hidden=true;big.removeAttribute("src");big.hidden=true;$("full-art-placeholder").hidden=false}}
+ function showStreamInfo(info){streamInfo=info||null;const quality=info?.quality||"AAC · 320 kbps";const codec=info?.codec||"AAC-LC";const container=info?.container||"MP4";const bitrate=Number(info?.bitrate);$("mini-quality").textContent=quality;$("full-quality").textContent=quality;$("full-codec").textContent=codec+" / "+container;$("full-bitrate").textContent=Number.isFinite(bitrate)&&bitrate>0?Math.round(bitrate/1000)+" kbps":"320 kbps (source tier)";}
+ function openFull(){if(!loadedTrackId||!audio.src)return;const modal=$("full-player");modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
+ function closeFull(){const modal=$("full-player");modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow=""}
+ function syncFullPlay(){const playing=!audio.paused;$("full-toggle").textContent=playing?"Ⅱ":"▶";}
  function mkTrack(t,i){
   const row=document.createElement("article");row.className="track";
   const index=document.createElement("span");index.className="track-index";index.textContent=String(i+1).padStart(2,"0");row.append(index);
   const img=document.createElement("img");img.className="cover";img.alt="";img.loading="lazy";img.src=t.artworkURL||"";row.append(img);
   const info=document.createElement("div");info.className="track-info";
   const title=document.createElement("div");title.className="track-title";title.textContent=cleanText(t.title)||"Untitled";
-  const meta=document.createElement("div");meta.className="track-meta";meta.textContent=[t.artist,t.album].filter(Boolean).join(" · ");
-  info.append(title,meta);row.append(info);
+  const meta=document.createElement("div");meta.className="track-meta";meta.textContent=[t.artist,t.album].filter(Boolean).join(" · ");const quality=document.createElement("div");quality.className="track-quality";quality.textContent="320 kbps · AAC";
+  info.append(title,meta,quality);row.append(info);
   const actions=document.createElement("div");actions.className="track-actions";
   const btn=document.createElement("button");btn.className="play";btn.setAttribute("aria-label","Play "+title.textContent);btn.textContent="▶";btn.addEventListener("click",()=>playTrack(i));actions.append(btn);
   const duration=document.createElement("span");duration.className="duration";duration.textContent=fmt(t.duration);actions.append(duration);row.append(actions);
@@ -162,24 +209,28 @@ input[type=range]{width:100%;height:3px;margin:0;accent-color:#eee;cursor:pointe
  }
  async function playTrack(i){
   if(i<0||i>=tracks.length)return;const serial=++playSerial;current=i;const t=tracks[i];
-  audio.pause();audio.removeAttribute("src");audio.load();loadedTrackId="";setPlayerVisible(false);setNow(t);playIcon(false);setStatus("Resolving audio…");updateTrackButtons();
+  audio.pause();audio.removeAttribute("src");audio.load();loadedTrackId="";showStreamInfo(null);setPlayerVisible(false);setNow(t);playIcon(false);setStatus("Resolving audio…");updateTrackButtons();
   try{
    const r=await fetch("/stream/"+encodeURIComponent(t.id)+"?quality=high");
    const data=await r.json();if(!r.ok||!data.url)throw new Error(data.error||"Stream unavailable");
    if(serial!==playSerial)return;
-   audio.src=data.url;loadedTrackId=t.id;await audio.play();
+   audio.src=data.url;loadedTrackId=t.id;showStreamInfo(data);await audio.play();
    if(serial===playSerial){setPlayerVisible(true);playIcon(true);setStatus("Now playing · AAC-LC");updateTrackButtons()}
   }catch(e){if(serial===playSerial){setPlayerVisible(false);playIcon(false);setStatus("Could not play this track");updateTrackButtons()}}
  }
  $("search-form").addEventListener("submit",e=>{e.preventDefault();search($("query").value)});
+ $("mini-open").addEventListener("click",openFull);$("mini-open").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openFull()}});
+ $("full-close").addEventListener("click",closeFull);$("full-backdrop").addEventListener("click",closeFull);document.addEventListener("keydown",e=>{if(e.key==="Escape")closeFull()});
+ $("full-toggle").addEventListener("click",()=> $("toggle").click());$("full-prev").addEventListener("click",()=> $("prev").click());$("full-next").addEventListener("click",()=> $("next").click());
+ $("full-seek").addEventListener("input",()=>{if(audio.duration>0)audio.currentTime=Number($("full-seek").value)/1000*audio.duration});
  $("toggle").addEventListener("click",()=>{if(!audio.src){if(current>=0)playTrack(current);else if(tracks.length)playTrack(0);return}if(audio.paused)audio.play().then(()=>{setPlayerVisible(true);playIcon(true)}).catch(()=>setStatus("Playback blocked"));else audio.pause()});
  $("prev").addEventListener("click",()=>{if(tracks.length)playTrack(Math.max(0,current-1))});
  $("next").addEventListener("click",()=>{if(tracks.length)playTrack(Math.min(tracks.length-1,current+1))});
- audio.addEventListener("timeupdate",()=>{$("current-time").textContent=fmt(audio.currentTime);$("total-time").textContent=fmt(audio.duration);if(!Number.isNaN(audio.duration)&&audio.duration>0&&!$("progress").matches(":active"))$("progress").value=String(Math.round(audio.currentTime/audio.duration*1000))});
+ audio.addEventListener("timeupdate",()=>{$("current-time").textContent=fmt(audio.currentTime);$("total-time").textContent=fmt(audio.duration);$("full-current").textContent=fmt(audio.currentTime);$("full-total").textContent=fmt(audio.duration);if(!Number.isNaN(audio.duration)&&audio.duration>0){const p=String(Math.round(audio.currentTime/audio.duration*1000));if(!$("progress").matches(":active"))$("progress").value=p;if(!$("full-seek").matches(":active"))$("full-seek").value=p}});
  $("progress").addEventListener("input",()=>{if(audio.duration>0)audio.currentTime=Number($("progress").value)/1000*audio.duration});
  audio.addEventListener("ended",()=>{if(current<tracks.length-1)playTrack(current+1);else{loadedTrackId="";playIcon(false);setPlayerVisible(false);updateTrackButtons()}});
- audio.addEventListener("pause",()=>{playIcon(false);setPlayerVisible(false);updateTrackButtons()});
- audio.addEventListener("playing",()=>{setPlayerVisible(true);playIcon(true);setStatus("Now playing · AAC-LC");updateTrackButtons()});
+ audio.addEventListener("pause",()=>{playIcon(false);syncFullPlay();setPlayerVisible(false);updateTrackButtons()});
+ audio.addEventListener("playing",()=>{setPlayerVisible(true);playIcon(true);syncFullPlay();setStatus("Now playing · "+(streamInfo?.quality||"AAC-LC"));updateTrackButtons()});
  audio.addEventListener("error",()=>{if(audio.src){setPlayerVisible(false);playIcon(false);setStatus("Audio stream unavailable");updateTrackButtons()}});
 })();
 </script>
